@@ -40,7 +40,7 @@ export function Footer() {
                         Sua conta
                     </p>
                     <div className="mt-4 grid gap-3 text-sm text-muted-foreground">
-                        <Link href="/login" className="hover:text-primary">
+                        <Link href="/entrar" className="hover:text-primary">
                             Entrar
                         </Link>
                         <Link href="/criar-conta" className="hover:text-primary">
