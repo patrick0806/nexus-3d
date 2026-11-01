@@ -205,7 +205,7 @@ export function RegisterForm() {
 
       <p className="text-center text-sm text-muted-foreground">
         Já tem uma conta?{" "}
-        <Link href="/login" className="font-bold text-primary hover:underline">
+                <Link href="/entrar" className="font-bold text-primary hover:underline">
           Entrar
         </Link>
       </p>
