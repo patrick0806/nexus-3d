@@ -10,4 +10,9 @@ export async function register() {
   }
 }
 
-export const onRequestError = Sentry.captureRequestError
+// The Next 16.3 dev server already registers several `close` listeners for
+// external rewrites. Sentry adds two more per response, which crosses Node's
+// default listener limit during local development. Keep request instrumentation
+// enabled in production, where it is needed, but avoid the dev-only warning.
+export const onRequestError =
+  process.env.NODE_ENV === "production" ? Sentry.captureRequestError : undefined
