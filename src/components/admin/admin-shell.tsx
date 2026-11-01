@@ -20,6 +20,7 @@ const modules = [
   { href: "/admin/produtos", label: "Produtos", icon: RiBox3Line },
   { href: "/admin/pedidos", label: "Pedidos", icon: RiShoppingBag3Line },
   { href: "/admin/categorias", label: "Categorias", icon: RiPriceTag3Line },
+  { href: "/admin/temas", label: "Temas", icon: RiPriceTag3Line },
   { href: "/admin/cupons", label: "Cupons", icon: RiCoupon3Line },
   { href: "/admin/usuarios", label: "Usuários", icon: RiUser3Line },
   { href: "/admin/metricas", label: "Métricas", icon: RiBarChart2Line },

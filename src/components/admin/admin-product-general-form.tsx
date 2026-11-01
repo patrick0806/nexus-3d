@@ -18,16 +18,18 @@ import {
   type AdminProductEditInput,
   type AdminProductEditValues,
 } from "@/lib/admin-product-edit-schema"
-import type { AdminCategory, AdminProduct } from "@/types/admin"
+import type { AdminCategory, AdminProduct, AdminTheme } from "@/types/admin"
 
 export function AdminProductGeneralForm({
   product,
   categories,
+  themes,
   pending,
   onSave,
 }: {
   product: AdminProduct
   categories: AdminCategory[]
+  themes: AdminTheme[]
   pending?: boolean
   onSave: (values: AdminProductEditValues) => Promise<void>
 }) {
@@ -42,6 +44,7 @@ export function AdminProductGeneralForm({
       name: product.name,
       description: product.description ?? "",
       categoryId: product.categoryId,
+      themeId: product.themeId ?? product.theme?.id ?? "",
       status:
         product.status === "ARCHIVED" || !product.isActive
           ? "ARCHIVED"
@@ -100,6 +103,33 @@ export function AdminProductGeneralForm({
                 {categories.map((category) => (
                   <SelectItem key={category.id} value={category.id}>
                     {category.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+        />
+      </Field>
+      <Field label="Tema" error={error("themeId")} className="sm:col-span-2">
+        <Controller
+          name="themeId"
+          control={control}
+          render={({ field }) => (
+            <Select
+              value={field.value ?? ""}
+              onValueChange={field.onChange}
+              items={themes.map((theme) => ({
+                value: theme.id,
+                label: theme.name,
+              }))}
+            >
+              <SelectTrigger className="h-11 bg-background">
+                <SelectValue placeholder="Selecione um tema (opcional)" />
+              </SelectTrigger>
+              <SelectContent>
+                {themes.map((theme) => (
+                  <SelectItem key={theme.id} value={theme.id}>
+                    {theme.name}
                   </SelectItem>
                 ))}
               </SelectContent>

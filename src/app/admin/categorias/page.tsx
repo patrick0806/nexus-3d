@@ -22,6 +22,7 @@ import {
   deleteAdminCategory,
   listAdminCategories,
   updateAdminCategory,
+  uploadAdminCategoryImage,
 } from "@/services/admin/categories"
 import type { AdminCategory } from "@/types/admin"
 
@@ -56,17 +57,47 @@ export default function AdminCategoriesPage() {
       active = false
     }
   }, [page, reloadKey])
-  async function save(values: { name: string }) {
+  async function save(values: {
+    name: string
+    image?: File | null
+    removeImage?: boolean
+  }) {
     setPending(true)
     setError("")
     try {
       const result = editing
-        ? await updateAdminCategory(editing.id, values)
-        : await createAdminCategory({ ...values, isActive: true })
+        ? await updateAdminCategory(editing.id, {
+            name: values.name,
+            ...(values.removeImage ? { imageUrl: null, imageKey: null } : {}),
+          })
+        : await createAdminCategory({ name: values.name, isActive: true })
+      const ticket = values.image
+        ? await uploadAdminCategoryImage(result.id, values.image)
+        : null
       setItems((current) =>
         editing
-          ? current.map((item) => (item.id === result.id ? result : item))
-          : [result, ...current]
+          ? current.map((item) =>
+              item.id === result.id
+                ? {
+                    ...item,
+                    ...result,
+                    imageUrl:
+                      ticket?.fileUrl ??
+                      (values.removeImage ? null : item.imageUrl),
+                    imageKey:
+                      ticket?.key ??
+                      (values.removeImage ? null : item.imageKey),
+                  }
+                : item
+            )
+          : [
+              {
+                ...result,
+                imageUrl: ticket?.fileUrl ?? result.imageUrl,
+                imageKey: ticket?.key ?? result.imageKey,
+              },
+              ...current,
+            ]
       )
       setDialog(false)
     } catch {
@@ -138,7 +169,8 @@ export default function AdminCategoriesPage() {
       )}
       {state === "ready" && !!items.length && (
         <div className="mt-6 overflow-hidden rounded-2xl border bg-card">
-          <div className="grid grid-cols-[1fr_120px_220px] border-b p-4 text-xs font-bold text-muted-foreground uppercase">
+          <div className="grid grid-cols-[72px_1fr_120px_220px] border-b p-4 text-xs font-bold text-muted-foreground uppercase">
+            <span>Imagem</span>
             <span>Categoria</span>
             <span>Status</span>
             <span>Ações</span>
@@ -146,8 +178,19 @@ export default function AdminCategoriesPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="grid grid-cols-[1fr_120px_220px] items-center border-b p-4 last:border-0"
+              className="grid grid-cols-[72px_1fr_120px_220px] items-center border-b p-4 last:border-0"
             >
+              <div>
+                {item.imageUrl ? (
+                  <img
+                    src={item.imageUrl}
+                    alt=""
+                    className="h-12 w-12 rounded-md object-cover"
+                  />
+                ) : (
+                  <div className="h-12 w-12 rounded-md bg-muted" />
+                )}
+              </div>
               <div>
                 <p className="font-medium">{item.name}</p>
                 <p className="text-xs text-muted-foreground">
@@ -203,6 +246,7 @@ export default function AdminCategoriesPage() {
           </DialogHeader>
           <AdminCategoryForm
             initialName={editing?.name}
+            initialImageUrl={editing?.imageUrl}
             pending={pending}
             onSubmit={save}
             onCancel={() => setDialog(false)}

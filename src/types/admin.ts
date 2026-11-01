@@ -1,5 +1,5 @@
 import type { Category } from "@/types/category"
-import type { Product, ProductVariant } from "@/types/product"
+import type { Product, ProductVariant, Theme } from "@/types/product"
 import type { Order } from "@/types/order"
 
 export type AdminRole = "ADMIN" | "ROLE_ADMIN" | string
@@ -61,3 +61,4 @@ export type AdminMetricsOrder = Pick<
 }
 
 export type AdminCategory = Category
+export type AdminTheme = Theme

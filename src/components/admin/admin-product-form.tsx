@@ -29,14 +29,16 @@ import {
   type AdminProductFormInput,
   type AdminProductFormValues,
 } from "@/lib/admin-product-schema"
-import type { AdminCategory } from "@/types/admin"
+import type { AdminCategory, AdminTheme } from "@/types/admin"
 
 type CreatedProduct = { id: string; variants?: Array<{ id: string }> }
 
 export function AdminProductForm({
   categories,
+  themes,
 }: {
   categories: AdminCategory[]
+  themes: AdminTheme[]
 }) {
   const router = useRouter()
   const [serverError, setServerError] = useState("")
@@ -53,6 +55,7 @@ export function AdminProductForm({
       name: "",
       description: "",
       categoryId: "",
+      themeId: "",
       price: 0,
       height: "",
       width: "",
@@ -79,6 +82,7 @@ export function AdminProductForm({
           depth: values.depth,
         },
         categoryId: values.categoryId,
+        themeId: values.themeId || null,
       })) as CreatedProduct
       productId = created.id
       const product = created.variants?.length
@@ -188,6 +192,38 @@ export function AdminProductForm({
                     .map((category) => (
                       <SelectItem key={category.id} value={category.id}>
                         {category.name}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
+        </Field>
+        <Field
+          label="Tema"
+          error={fieldError("themeId")}
+          className="sm:col-span-2"
+        >
+          <Controller
+            name="themeId"
+            control={control}
+            render={({ field }) => (
+              <Select
+                value={field.value ?? ""}
+                onValueChange={field.onChange}
+                items={themes
+                  .filter((theme) => theme.isActive)
+                  .map((theme) => ({ value: theme.id, label: theme.name }))}
+              >
+                <SelectTrigger className="h-11 bg-background">
+                  <SelectValue placeholder="Selecione um tema (opcional)" />
+                </SelectTrigger>
+                <SelectContent>
+                  {themes
+                    .filter((theme) => theme.isActive)
+                    .map((theme) => (
+                      <SelectItem key={theme.id} value={theme.id}>
+                        {theme.name}
                       </SelectItem>
                     ))}
                 </SelectContent>

@@ -17,6 +17,7 @@ export const adminProductSchema = z.object({
     .min(20, "A descrição precisa ter pelo menos 20 caracteres.")
     .max(1000, "A descrição pode ter no máximo 1000 caracteres."),
   categoryId: z.string().min(1, "Selecione uma categoria."),
+  themeId: z.string().optional(),
   price: z.coerce
     .number()
     .finite("Informe um preço válido.")

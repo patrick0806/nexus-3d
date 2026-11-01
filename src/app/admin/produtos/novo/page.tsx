@@ -8,15 +8,18 @@ import {
 } from "@/components/admin/admin-states"
 import { AdminProductForm } from "@/components/admin/admin-product-form"
 import { listAdminCategories } from "@/services/admin/categories"
-import type { AdminCategory } from "@/types/admin"
+import { listAdminThemes } from "@/services/admin/themes"
+import type { AdminCategory, AdminTheme } from "@/types/admin"
 
 export default function NewAdminProductPage() {
   const [categories, setCategories] = useState<AdminCategory[]>([])
+  const [themes, setThemes] = useState<AdminTheme[]>([])
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
   useEffect(() => {
-    void listAdminCategories(1)
-      .then((response) => {
-        setCategories(response.content)
+    void Promise.all([listAdminCategories(1), listAdminThemes(1)])
+      .then(([categoryResponse, themeResponse]) => {
+        setCategories(categoryResponse.content)
+        setThemes(themeResponse.content)
         setStatus("ready")
       })
       .catch(() => setStatus("error"))
@@ -35,7 +38,7 @@ export default function NewAdminProductPage() {
     )
   return (
     <main className="px-6 py-10">
-      <AdminProductForm categories={categories} />
+      <AdminProductForm categories={categories} themes={themes} />
     </main>
   )
 }

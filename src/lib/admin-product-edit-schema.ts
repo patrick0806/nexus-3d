@@ -8,6 +8,7 @@ export const adminProductEditSchema = z.object({
     .min(20, "A descrição precisa ter pelo menos 20 caracteres.")
     .max(1000),
   categoryId: z.string().min(1, "Selecione uma categoria."),
+  themeId: z.string().optional(),
   status: z.enum(["ACTIVE", "ARCHIVED"]),
 })
 

@@ -15,6 +15,7 @@ import { AdminVariantEditor } from "@/components/admin/admin-variant-editor"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { listAdminCategories } from "@/services/admin/categories"
+import { listAdminThemes } from "@/services/admin/themes"
 import {
   deleteAdminProduct,
   updateAdminProduct,
@@ -25,7 +26,7 @@ import {
   deleteAdminVariant,
   updateAdminVariant,
 } from "@/services/admin/product-variants"
-import type { AdminCategory, AdminProduct } from "@/types/admin"
+import type { AdminCategory, AdminProduct, AdminTheme } from "@/types/admin"
 import type { AdminProductEditValues } from "@/lib/admin-product-edit-schema"
 
 export default function AdminProductEditPage() {
@@ -33,6 +34,7 @@ export default function AdminProductEditPage() {
   const router = useRouter()
   const [product, setProduct] = useState<AdminProduct | null>(null)
   const [categories, setCategories] = useState<AdminCategory[]>([])
+  const [themes, setThemes] = useState<AdminTheme[]>([])
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
   const [saving, setSaving] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
@@ -40,8 +42,12 @@ export default function AdminProductEditPage() {
 
   useEffect(() => {
     let active = true
-    void Promise.all([getProductBySlug(slug), listAdminCategories(1)])
-      .then(([loadedProduct, categoryResponse]) => {
+    void Promise.all([
+      getProductBySlug(slug),
+      listAdminCategories(1),
+      listAdminThemes(1),
+    ])
+      .then(([loadedProduct, categoryResponse, themeResponse]) => {
         if (!active) return
         const productImages = loadedProduct.images ?? []
         setProduct({
@@ -62,6 +68,7 @@ export default function AdminProductEditPage() {
             : Boolean(loadedProduct.isActive),
         })
         setCategories(categoryResponse.content)
+        setThemes(themeResponse.content)
         setStatus("ready")
       })
       .catch(() => {
@@ -80,6 +87,7 @@ export default function AdminProductEditPage() {
         name: values.name.trim(),
         description: values.description.trim(),
         categoryId: values.categoryId,
+        themeId: values.themeId || null,
         status: values.status,
       })
       setProduct((current) =>
@@ -90,6 +98,7 @@ export default function AdminProductEditPage() {
               name: values.name,
               description: values.description,
               categoryId: values.categoryId,
+              themeId: values.themeId || null,
               status: values.status,
               isActive: values.status === "ACTIVE",
             }
@@ -162,6 +171,7 @@ export default function AdminProductEditPage() {
             <AdminProductGeneralForm
               product={product}
               categories={categories}
+              themes={themes}
               pending={saving}
               onSave={saveGeneral}
             />
