@@ -4,6 +4,7 @@ import { Header } from "@/components/structure/header"
 import { Footer } from "@/components/structure/footer"
 import { listProducts } from "@/services/product-service"
 import { listCategories } from "@/services/categories"
+import { listThemes } from "@/services/themes"
 import { ApiError } from "@/types/error"
 import { JsonLd } from "@/components/structure/json-ld"
 import { FailLoadProducts } from "@/components/product/fail-load-products"
@@ -12,7 +13,12 @@ import { ProductList } from "@/components/product/product-list"
 import { ProductFiltersForm } from "@/components/product/product-filters-form"
 
 type ProductsPageProps = {
-  searchParams: Promise<{ q?: string; categoryId?: string; page?: string }>
+  searchParams: Promise<{
+    q?: string
+    categoryId?: string
+    themeId?: string
+    page?: string
+  }>
 }
 
 export async function generateMetadata({
@@ -20,7 +26,10 @@ export async function generateMetadata({
 }: ProductsPageProps): Promise<Metadata> {
   const params = await searchParams
   const hasFilter = Boolean(
-    params.q || params.categoryId || (params.page && params.page !== "1")
+    params.q ||
+    params.categoryId ||
+    params.themeId ||
+    (params.page && params.page !== "1")
   )
   const title = params.q
     ? `Resultados para “${params.q}”`
@@ -49,17 +58,22 @@ export default async function ProductsPage({
     pageSize: 12,
     name: params.q,
     categoryId: params.categoryId,
+    themeId: params.themeId,
   }
   let products
   let categories = {
     content: [] as Array<{ id: string; name: string; isActive: boolean }>,
   }
+  let themes = {
+    content: [] as Array<{ id: string; name: string; isActive: boolean }>,
+  }
   let loadError: unknown = null
 
   try {
-    ;[products, categories] = await Promise.all([
+    ;[products, categories, themes] = await Promise.all([
       listProducts(query),
       listCategories(),
+      listThemes(),
     ])
   } catch (error) {
     loadError = error
@@ -106,7 +120,9 @@ export default async function ProductsPage({
           <ProductFiltersForm
             initialQuery={params.q}
             initialCategoryId={params.categoryId}
+            initialThemeId={params.themeId}
             categories={categories.content}
+            themes={themes.content}
           />
         </div>
         {products ? (

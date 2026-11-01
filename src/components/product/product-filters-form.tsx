@@ -20,6 +20,7 @@ import {
 const productFiltersSchema = z.object({
   q: z.string(),
   categoryId: z.string(),
+  themeId: z.string(),
 })
 
 type ProductFiltersFormValues = z.infer<typeof productFiltersSchema>
@@ -30,16 +31,22 @@ type ProductCategory = {
   isActive: boolean
 }
 
+type ProductTheme = ProductCategory
+
 type ProductFiltersFormProps = {
   initialQuery?: string
   initialCategoryId?: string
+  initialThemeId?: string
   categories: ProductCategory[]
+  themes: ProductTheme[]
 }
 
 export function ProductFiltersForm({
   initialQuery = "",
   initialCategoryId = "",
+  initialThemeId = "",
   categories,
+  themes,
 }: ProductFiltersFormProps) {
   const router = useRouter()
   const [isPending, startNavigation] = useTransition()
@@ -53,15 +60,17 @@ export function ProductFiltersForm({
     defaultValues: {
       q: initialQuery,
       categoryId: initialCategoryId,
+      themeId: initialThemeId,
     },
   })
 
-  function onSubmit({ q, categoryId }: ProductFiltersFormValues) {
+  function onSubmit({ q, categoryId, themeId }: ProductFiltersFormValues) {
     const params = new URLSearchParams()
     const normalizedQuery = q.trim()
 
     if (normalizedQuery) params.set("q", normalizedQuery)
     if (categoryId) params.set("categoryId", categoryId)
+    if (themeId) params.set("themeId", themeId)
 
     startNavigation(() => {
       router.push(
@@ -118,6 +127,36 @@ export function ProductFiltersForm({
                   {category.name}
                 </SelectItem>
               ))}
+            </SelectContent>
+          </Select>
+        )}
+      />
+
+      <Controller
+        name="themeId"
+        control={control}
+        render={({ field }) => (
+          <Select
+            value={field.value}
+            onValueChange={(value) => field.onChange(value ?? "")}
+            disabled={isLoading}
+          >
+            <SelectTrigger
+              id="product-theme"
+              aria-label="Filtrar por tema"
+              className="h-11 min-w-44 bg-card"
+            >
+              <SelectValue placeholder="Todos os temas" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="">Todos os temas</SelectItem>
+              {themes
+                .filter((theme) => theme.isActive)
+                .map((theme) => (
+                  <SelectItem key={theme.id} value={theme.id}>
+                    {theme.name}
+                  </SelectItem>
+                ))}
             </SelectContent>
           </Select>
         )}

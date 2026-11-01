@@ -32,6 +32,15 @@ export function Header() {
             Produtos
           </Link>
           <Link
+            href="/categorias"
+            className="transition-colors hover:text-primary"
+          >
+            Categorias
+          </Link>
+          <Link href="/temas" className="transition-colors hover:text-primary">
+            Temas
+          </Link>
+          <Link
             href="/#sobre"
             className="hidden whitespace-nowrap transition-colors hover:text-primary sm:inline"
           >
