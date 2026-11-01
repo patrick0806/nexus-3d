@@ -99,3 +99,23 @@ async function requestProducts(query: ProductQuery) {
         throw error
     }
 }
+
+async function requestProductBySlug(slug: string) {
+    const product = await apiRequest<Product>({
+        method: "GET",
+        url: `/v1/products/${slug}`
+    })
+    return normalizeProduct(product)
+}
+
+
+export function getProductBySlug(slug: string) {
+    return unstable_cache(
+        () => requestProductBySlug(slug),
+        ["product", slug],
+        {
+            revalidate: 300,
+            tags: ["products"],
+        }
+    )()
+}
