@@ -12,7 +12,7 @@ export function Header() {
     const queryClient = useQueryClient()
     const { data: user, isLoading } = useSession()
     async function signOut() {
-        await apiRequest({ method: "POST", url: "/auth/sign-out" }).catch(
+        await apiRequest({ method: "POST", url: "/v1/auth/sign-out" }).catch(
             () => undefined
         )
         queryClient.setQueryData(sessionQueryKey, null)

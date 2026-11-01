@@ -10,7 +10,7 @@ export function useSession() {
     return useQuery<CurrentUser | null>({
         queryKey: sessionQueryKey,
         queryFn: () =>
-            apiRequest<CurrentUser>({ method: "GET", url: "/users/me" }).catch(
+            apiRequest<CurrentUser>({ method: "GET", url: "/v1/users/me" }).catch(
                 () => null
             ),
     })
