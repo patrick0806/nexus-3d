@@ -144,16 +144,32 @@ export function CheckoutForm() {
     setShippingStatus("loading")
 
     void (async () => {
+      let address
       try {
-        const address = await lookupCheckoutCep(cleanCep)
+        address = await lookupCheckoutCep(cleanCep)
+      } catch {
         if (!active) return
-        setValue("street", address.street ?? "", { shouldValidate: true })
-        setValue("neighborhood", address.neighborhood ?? "", {
-          shouldValidate: true,
+        setCepStatus("error")
+        setShippingStatus("idle")
+        setShippingOptions([])
+        setShippingMethod(null)
+        setError("zipCode", {
+          type: "validate",
+          message: "Não encontramos esse CEP. Confira o número.",
         })
-        setValue("city", address.city ?? "", { shouldValidate: true })
-        setValue("state", address.state ?? "", { shouldValidate: true })
-        setCepStatus("success")
+        return
+      }
+
+      if (!active) return
+      setValue("street", address.street ?? "", { shouldValidate: true })
+      setValue("neighborhood", address.neighborhood ?? "", {
+        shouldValidate: true,
+      })
+      setValue("city", address.city ?? "", { shouldValidate: true })
+      setValue("state", address.state ?? "", { shouldValidate: true })
+      setCepStatus("success")
+
+      try {
         const options = normalizeShippingOptions(
           await getCheckoutShipping(
             cleanCep,
@@ -178,14 +194,9 @@ export function CheckoutForm() {
         })
       } catch {
         if (!active) return
-        setCepStatus("error")
         setShippingOptions([])
         setShippingMethod(null)
         setShippingStatus("error")
-        setError("zipCode", {
-          type: "validate",
-          message: "Não encontramos esse CEP. Confira o número.",
-        })
       }
     })()
 
@@ -221,28 +232,28 @@ export function CheckoutForm() {
       const payment =
         values.paymentMethod === "CREDIT_CARD"
           ? await tokenizeCheckoutCard({
-            cardNumber: onlyDigits(values.cardNumber),
-            cardExpirationMonth: values.cardExpiry.slice(0, 2),
-            cardExpirationYear: `20${values.cardExpiry.slice(3)}`,
-            securityCode: values.cardCcv,
-            cardholderName: values.cardHolderName,
-            identificationType: "CPF",
-            identificationNumber: onlyDigits(values.customerCpf),
-          }).then(({ token, paymentMethodId, issuerId }) => ({
-            method: "CARD",
-            token: token.id,
-            paymentMethodId,
-            ...(issuerId === undefined ? {} : { issuerId }),
-            installments: 1,
-            payerEmail: values.customerEmail,
-            payerDocument: onlyDigits(values.customerCpf),
-          }))
+              cardNumber: onlyDigits(values.cardNumber),
+              cardExpirationMonth: values.cardExpiry.slice(0, 2),
+              cardExpirationYear: `20${values.cardExpiry.slice(3)}`,
+              securityCode: values.cardCcv,
+              cardholderName: values.cardHolderName,
+              identificationType: "CPF",
+              identificationNumber: onlyDigits(values.customerCpf),
+            }).then(({ token, paymentMethodId, issuerId }) => ({
+              method: "CARD",
+              token: token.id,
+              paymentMethodId,
+              ...(issuerId === undefined ? {} : { issuerId }),
+              installments: 1,
+              payerEmail: values.customerEmail,
+              payerDocument: onlyDigits(values.customerCpf),
+            }))
           : {
-            method: values.paymentMethod,
-            installments: 1,
-            payerEmail: values.customerEmail,
-            payerDocument: onlyDigits(values.customerCpf),
-          }
+              method: values.paymentMethod,
+              installments: 1,
+              payerEmail: values.customerEmail,
+              payerDocument: onlyDigits(values.customerCpf),
+            }
       const order = await createCheckoutOrder({
         values,
         shippingMethod,
@@ -293,7 +304,7 @@ export function CheckoutForm() {
       }
       setSubmitError(
         error.message ??
-        "Não foi possível criar o pedido. Seus dados foram preservados para uma nova tentativa."
+          "Não foi possível criar o pedido. Seus dados foram preservados para uma nova tentativa."
       )
     } finally {
       setPending(false)
