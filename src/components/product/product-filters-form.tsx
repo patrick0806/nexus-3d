@@ -81,6 +81,14 @@ export function ProductFiltersForm({
 
   const isLoading = isSubmitting || isPending
   const activeCategories = categories.filter((category) => category.isActive)
+  const activeThemes = themes.filter((theme) => theme.isActive)
+  const hasFilters = Boolean(
+    initialQuery || initialCategoryId || initialThemeId
+  )
+
+  function clearFilters() {
+    startNavigation(() => router.push("/produtos"))
+  }
 
   return (
     <form
@@ -112,6 +120,10 @@ export function ProductFiltersForm({
             value={field.value}
             onValueChange={(value) => field.onChange(value ?? "")}
             disabled={isLoading}
+            items={activeCategories.map((category) => ({
+              value: category.id,
+              label: category.name,
+            }))}
           >
             <SelectTrigger
               id="product-category"
@@ -140,6 +152,10 @@ export function ProductFiltersForm({
             value={field.value}
             onValueChange={(value) => field.onChange(value ?? "")}
             disabled={isLoading}
+            items={activeThemes.map((theme) => ({
+              value: theme.id,
+              label: theme.name,
+            }))}
           >
             <SelectTrigger
               id="product-theme"
@@ -150,13 +166,11 @@ export function ProductFiltersForm({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="">Todos os temas</SelectItem>
-              {themes
-                .filter((theme) => theme.isActive)
-                .map((theme) => (
-                  <SelectItem key={theme.id} value={theme.id}>
-                    {theme.name}
-                  </SelectItem>
-                ))}
+              {activeThemes.map((theme) => (
+                <SelectItem key={theme.id} value={theme.id}>
+                  {theme.name}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         )}
@@ -165,6 +179,18 @@ export function ProductFiltersForm({
       <Button type="submit" size="lg" disabled={isLoading} className="h-11">
         {isLoading ? "Filtrando…" : "Filtrar"}
       </Button>
+      {hasFilters && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="lg"
+          disabled={isLoading}
+          className="h-11"
+          onClick={clearFilters}
+        >
+          Limpar filtros
+        </Button>
+      )}
     </form>
   )
 }
