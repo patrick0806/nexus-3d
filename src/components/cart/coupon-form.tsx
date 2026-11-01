@@ -56,10 +56,7 @@ export function CouponForm({ compact = false }: { compact?: boolean }) {
         } catch (cause) {
             setError("root.server", {
                 type: "server",
-                message:
-                    cause instanceof Error
-                        ? cause.message
-                        : "Cupom inválido ou indisponível.",
+                message: "Cupom inválido ou indisponível.",
             })
         }
     }

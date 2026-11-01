@@ -138,11 +138,7 @@ export function ShippingQuoteWidget({
                 setSelectedMethod(null)
                 onSelectionChangeRef.current?.(null)
 
-                setError(
-                    cause instanceof Error
-                        ? cause.message
-                        : "Não foi possível calcular o frete."
-                )
+                setError("Não foi possível calcular o frete.")
             }
         },
         [items, itemsSignature, scope]
