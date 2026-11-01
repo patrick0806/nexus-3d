@@ -1,0 +1,62 @@
+import { apiRequest } from "@/lib/api";
+import { PaginatedResponse } from "@/types/page";
+import { Product } from "@/types/product";
+import { unstable_cache } from "next/cache";
+
+function normalizeProduct(product: Product): Product {
+    const raw = product as Product & {
+        status?: string
+        discount?: number | string | null
+        categories?: Array<{ id: string }>
+    }
+    const variants = (raw.variants ?? []).map((variant) => ({
+        ...variant,
+        price:
+            variant.price === null || variant.price === undefined
+                ? null
+                : Number(variant.price),
+        isActive: variant.isActive ?? variant.status !== "ARCHIVED",
+    }))
+    return {
+        ...raw,
+        price:
+            raw.price === null || raw.price === undefined
+                ? Number.NaN
+                : Number(raw.price),
+        discountValue:
+            raw.discountValue ??
+            (raw.discount === null || raw.discount === undefined
+                ? null
+                : Number(raw.discount)),
+        isActive: raw.status ? raw.status !== "ARCHIVED" : Boolean(raw.isActive),
+        categoryId: raw.categoryId ?? raw.categories?.[0]?.id ?? "",
+        images: raw.images ?? [],
+        variants,
+    }
+}
+
+export const getFeaturedProducts = unstable_cache(
+    async () => {
+        const params = new URLSearchParams({
+            page: "1",
+            pageSize: "3",
+        })
+        try {
+            const data = await apiRequest<PaginatedResponse<Product>>({
+                method: "GET",
+                url: `/v1/products?${params.toString()}`, //TODO - create a featured products endpoint in the API,
+            })
+
+            return { ...data, content: data.content.map(normalizeProduct) }
+        } catch (error) {
+            console.error("[products] backend request failed", {
+                error: error instanceof Error ? error.message : error,
+            })
+            throw error
+        }
+    },
+    ["list-featured-products"],
+    {
+        revalidate: 300,
+        tags: ["products"],
+    })

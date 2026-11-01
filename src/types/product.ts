@@ -1,0 +1,47 @@
+import { Category } from "./category"
+
+export type ProductVariant = {
+    id: string
+    productId?: string
+    name: string
+    sku?: string | null
+    attributes?: Record<string, string>
+    price: number | null
+    discount?: number | string | null
+    discountType?: "PERCENTAGE" | "FIXED"
+    isActive: boolean
+    status?: "ACTIVE" | "ARCHIVED" | string
+    images?: Array<{
+        id?: string
+        url: string
+        objectKey?: string
+        altText?: string | null
+        position?: number
+    }>
+}
+
+export type Product = {
+    categories?: Array<Category>
+    id: string
+    name: string
+    slug: string
+    description?: string | null
+    sku: string
+    price: number
+    discountType?: "PERCENTAGE" | "FIXED" | null
+    discountValue?: number | null
+    discount?: number | string | null
+    status?: "ACTIVE" | "ARCHIVED" | string
+    categoryId: string
+    isActive: boolean
+    stock?: number | null
+    images: Array<{
+        id?: string
+        url: string
+        objectKey?: string
+        altText?: string | null
+        position?: number
+        variantId?: string | null
+    }>
+    variants: ProductVariant[]
+}

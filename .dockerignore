@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+coverage
+test-results
+playwright-report
+e2e/.auth
+e2e/.run
+.git
+.github
+.env*
+Dockerfile*
+README.md
+*.log
