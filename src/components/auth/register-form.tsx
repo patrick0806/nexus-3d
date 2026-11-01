@@ -13,6 +13,8 @@ import { getCurrentUser } from "@/services/users"
 
 import { applyApiFieldErrors } from "@/lib/auth-errors"
 import z from "zod"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
 
 export const registerSchema = z
   .object({
@@ -105,7 +107,7 @@ export function RegisterForm() {
           Nome
         </label>
 
-        <input
+        <Input
           id="name"
           autoComplete="name"
           aria-invalid={!!errors.name}
@@ -126,7 +128,7 @@ export function RegisterForm() {
           E-mail
         </label>
 
-        <input
+        <Input
           id="email"
           type="email"
           autoComplete="email"
@@ -148,7 +150,7 @@ export function RegisterForm() {
           Senha
         </label>
 
-        <input
+        <Input
           id="password"
           type="password"
           autoComplete="new-password"
@@ -170,7 +172,7 @@ export function RegisterForm() {
           Confirmar senha
         </label>
 
-        <input
+        <Input
           id="confirmPassword"
           type="password"
           autoComplete="new-password"
@@ -195,17 +197,17 @@ export function RegisterForm() {
         </p>
       )}
 
-      <button
+      <Button
         type="submit"
         disabled={isSubmitting}
         className="h-12 rounded-lg bg-primary text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
       >
         {isSubmitting ? "Criando conta…" : "Criar minha conta"}
-      </button>
+      </Button>
 
       <p className="text-center text-sm text-muted-foreground">
         Já tem uma conta?{" "}
-                <Link href="/entrar" className="font-bold text-primary hover:underline">
+        <Link href="/entrar" className="font-bold text-primary hover:underline">
           Entrar
         </Link>
       </p>

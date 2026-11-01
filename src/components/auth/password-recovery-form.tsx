@@ -9,6 +9,8 @@ import z from "zod"
 import { applyApiFieldErrors } from "@/lib/auth-errors"
 import { ApiError } from "@/types/error"
 import { requestPasswordRecovery } from "@/services/auth"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
 
 const passwordRecoverySchema = z.object({
   email: z.email("Informe um e-mail válido."),
@@ -88,7 +90,7 @@ export function PasswordRecoveryForm({
         >
           E-mail
         </label>
-        <input
+        <Input
           id="recovery-email"
           type="email"
           autoComplete="email"
@@ -109,13 +111,13 @@ export function PasswordRecoveryForm({
           {errors.root.server.message}
         </p>
       )}
-      <button
+      <Button
         type="submit"
         disabled={isSubmitting}
         className="h-12 rounded-lg bg-primary text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
       >
         {isSubmitting ? "Enviando…" : "Enviar link de redefinição"}
-      </button>
+      </Button>
       {!accountMode && (
         <p className="text-center text-sm text-muted-foreground">
           <Link

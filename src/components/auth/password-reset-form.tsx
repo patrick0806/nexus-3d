@@ -10,6 +10,8 @@ import z from "zod"
 import { applyApiFieldErrors } from "@/lib/auth-errors"
 import { ApiError } from "@/types/error"
 import { resetPassword } from "@/services/auth"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
 
 const passwordResetSchema = z
   .object({
@@ -98,7 +100,7 @@ export function PasswordResetForm() {
         >
           Nova senha
         </label>
-        <input
+        <Input
           id="new-password"
           type="password"
           autoComplete="new-password"
@@ -120,7 +122,7 @@ export function PasswordResetForm() {
         >
           Confirmar nova senha
         </label>
-        <input
+        <Input
           id="confirm-new-password"
           type="password"
           autoComplete="new-password"
@@ -142,13 +144,13 @@ export function PasswordResetForm() {
           {errors.root.server.message}
         </p>
       )}
-      <button
+      <Button
         type="submit"
         disabled={isSubmitting}
         className="h-12 rounded-lg bg-primary text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
       >
         {isSubmitting ? "Salvando…" : "Redefinir senha"}
-      </button>
+      </Button>
       <p className="text-center text-sm text-muted-foreground">
         <Link href="/entrar" className="font-bold text-primary hover:underline">
           Voltar para o login

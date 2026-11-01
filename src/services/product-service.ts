@@ -3,6 +3,14 @@ import { PaginatedResponse } from "@/types/page";
 import { Product } from "@/types/product";
 import { unstable_cache } from "next/cache";
 
+export type ProductQuery = {
+    page?: number
+    pageSize?: number
+    name?: string
+    categoryId?: string
+    hasDiscount?: boolean
+}
+
 function normalizeProduct(product: Product): Product {
     const raw = product as Product & {
         status?: string
@@ -60,3 +68,34 @@ export const getFeaturedProducts = unstable_cache(
         revalidate: 300,
         tags: ["products"],
     })
+
+export function listProducts(query: ProductQuery = {}) {
+    const key = JSON.stringify(query)
+    return unstable_cache(
+        () => requestProducts(query),
+        ["list-store-public-products", key],
+        {
+            revalidate: 300,
+            tags: ["products"],
+        }
+    )()
+}
+
+async function requestProducts(query: ProductQuery) {
+    try {
+        const data = await apiRequest<PaginatedResponse<Product>>({
+            method: "GET",
+            url: "/v1/products",
+            params: query,
+        }
+        )
+
+        return { ...data, content: data.content.map(normalizeProduct) }
+    } catch (error) {
+        console.error("[products] backend request failed", {
+            query,
+            error: error instanceof Error ? error.message : error,
+        })
+        throw error
+    }
+}
