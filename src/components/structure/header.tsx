@@ -26,12 +26,6 @@ export function Header() {
         </Link>
         <nav className="flex min-w-0 items-center gap-2 text-[10px] font-bold tracking-[.06em] text-muted-foreground uppercase sm:gap-6 sm:text-[11px] sm:tracking-[.12em]">
           <Link
-            href="/produtos"
-            className="transition-colors hover:text-primary"
-          >
-            Produtos
-          </Link>
-          <Link
             href="/categorias"
             className="transition-colors hover:text-primary"
           >
@@ -41,10 +35,10 @@ export function Header() {
             Temas
           </Link>
           <Link
-            href="/#sobre"
-            className="hidden whitespace-nowrap transition-colors hover:text-primary sm:inline"
+            href="/produtos"
+            className="transition-colors hover:text-primary"
           >
-            Sobre a Geeknizado
+            Produtos
           </Link>
         </nav>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
