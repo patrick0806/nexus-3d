@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 
 import { Button } from "@/components/ui/button"
@@ -27,6 +27,10 @@ export function AdminProductGallery({
   const [pending, setPending] = useState(false)
   const [error, setError] = useState("")
   const [draggedId, setDraggedId] = useState<string | null>(null)
+  const [pendingPreview, setPendingPreview] = useState<{
+    url: string
+    name: string
+  } | null>(null)
   const [imageToDelete, setImageToDelete] = useState<{
     id: string
     url: string
@@ -34,6 +38,13 @@ export function AdminProductGallery({
   const images = (variant.images ?? []) as Array<
     UploadedAdminImage & { id: string }
   >
+
+  useEffect(
+    () => () => {
+      if (pendingPreview) URL.revokeObjectURL(pendingPreview.url)
+    },
+    [pendingPreview]
+  )
 
   async function upload(file: File) {
     setPending(true)
@@ -143,11 +154,29 @@ export function AdminProductGallery({
           className="sr-only"
           onChange={(event) => {
             const file = event.target.files?.[0]
-            if (file) void upload(file)
+            if (file) {
+              setPendingPreview({
+                url: URL.createObjectURL(file),
+                name: file.name,
+              })
+              void upload(file)
+            }
             event.target.value = ""
           }}
         />
       </label>
+      {pendingPreview && (
+        <div className="grid max-w-48 gap-2">
+          <img
+            src={pendingPreview.url}
+            alt={`Prévia de ${pendingPreview.name}`}
+            className="aspect-square w-full rounded-lg border border-dashed border-primary object-cover"
+          />
+          <span className="truncate text-xs text-muted-foreground">
+            Enviando {pendingPreview.name}…
+          </span>
+        </div>
+      )}
       {images.length ? (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {images.map((image, index) => (
@@ -165,6 +194,7 @@ export function AdminProductGallery({
                 alt={image.altText ?? productName}
                 width={240}
                 height={240}
+                unoptimized
                 className="aspect-square w-full rounded-lg border border-border object-cover"
               />
               <div className="flex justify-between gap-1">

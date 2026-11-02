@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useState, type ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { useForm, Controller } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 
@@ -43,6 +43,7 @@ export function AdminProductForm({
   const router = useRouter()
   const [serverError, setServerError] = useState("")
   const [progress, setProgress] = useState("")
+  const [imagePreviews, setImagePreviews] = useState<string[]>([])
   const {
     register,
     control,
@@ -63,6 +64,21 @@ export function AdminProductForm({
       images: [],
     },
   })
+
+  useEffect(
+    () => () => {
+      imagePreviews.forEach((preview) => URL.revokeObjectURL(preview))
+    },
+    [imagePreviews]
+  )
+
+  function handleImagesChange(files: File[]) {
+    setImagePreviews(files.map((file) => URL.createObjectURL(file)))
+    setValue("images", files, {
+      shouldDirty: true,
+      shouldValidate: true,
+    })
+  }
 
   async function submit(values: AdminProductFormValues) {
     setServerError("")
@@ -263,12 +279,25 @@ export function AdminProductForm({
             multiple
             className="h-auto bg-background py-3 file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-xs file:font-bold file:text-primary-foreground"
             onChange={(event) =>
-              setValue("images", Array.from(event.target.files ?? []), {
-                shouldDirty: true,
-                shouldValidate: true,
-              })
+              handleImagesChange(Array.from(event.target.files ?? []))
             }
           />
+          {imagePreviews.length > 0 && (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {imagePreviews.map((preview, index) => (
+                <div key={preview} className="grid gap-1">
+                  <img
+                    src={preview}
+                    alt={`Prévia da imagem ${index + 1}`}
+                    className="aspect-square w-full rounded-lg border border-border object-cover"
+                  />
+                  <span className="truncate text-xs text-muted-foreground">
+                    Imagem {index + 1}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
           <span className="text-[11px] font-normal tracking-normal text-muted-foreground normal-case">
             Selecione uma ou mais imagens. A ordem dos arquivos define a
             galeria.
