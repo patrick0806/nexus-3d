@@ -58,6 +58,7 @@ export function AdminVariantEditor({
         name: newName.trim(),
         sku: newSku.trim() || undefined,
         price: newPrice,
+        stock: 0,
         isActive: true,
         attributes: {},
       })
