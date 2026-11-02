@@ -19,7 +19,7 @@ export default function OrderTrackingPage() {
   useEffect(() => {
     let active = true
     const load = () =>
-      apiRequest<Order>({ method: "GET", url: `/orders/${orderNumber}` })
+      apiRequest<Order>({ method: "GET", url: `/v1/orders/${orderNumber}` })
         .then((data) => active && setOrder(data))
         .catch(
           () => active && setError("Não foi possível consultar este pedido.")
