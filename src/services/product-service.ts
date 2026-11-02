@@ -72,15 +72,7 @@ export const getFeaturedProducts = unstable_cache(
 )
 
 export function listProducts(query: ProductQuery = {}) {
-  const key = JSON.stringify(query)
-  return unstable_cache(
-    () => requestProducts(query),
-    ["list-store-public-products", key],
-    {
-      revalidate: 300,
-      tags: ["products"],
-    }
-  )()
+  return requestProducts(query)
 }
 
 async function requestProducts(query: ProductQuery) {
@@ -89,6 +81,10 @@ async function requestProducts(query: ProductQuery) {
       method: "GET",
       url: "/v1/products",
       params: query,
+      headers: {
+        "Cache-Control": "no-cache",
+        Pragma: "no-cache",
+      },
     })
 
     return { ...data, content: data.content.map(normalizeProduct) }
@@ -105,13 +101,14 @@ async function requestProductBySlug(slug: string) {
   const product = await apiRequest<Product>({
     method: "GET",
     url: `/v1/products/${slug}`,
+    headers: {
+      "Cache-Control": "no-cache",
+      Pragma: "no-cache",
+    },
   })
   return normalizeProduct(product)
 }
 
 export function getProductBySlug(slug: string) {
-  return unstable_cache(() => requestProductBySlug(slug), ["product", slug], {
-    revalidate: 300,
-    tags: ["products"],
-  })()
+  return requestProductBySlug(slug)
 }

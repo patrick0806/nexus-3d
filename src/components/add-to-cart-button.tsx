@@ -3,8 +3,19 @@ import { useState } from "react"
 import { useCart } from "@/hooks/use-cart"
 import { toast } from "@/components/ui/toast"
 import type { Product } from "@/types/product"
-import { getProductPricing, getVariantPricing } from "@/lib/pricing"
+import {
+  formatMoney,
+  getProductPricing,
+  getVariantPricing,
+} from "@/lib/pricing"
 import { trackUsageEvent } from "@/lib/telemetry"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 
 export function AddToCartButton({
   product,
@@ -23,15 +34,11 @@ export function AddToCartButton({
   const variants = (product.variants ?? []).filter(
     (v) => v.isActive !== false && v.status !== "ARCHIVED"
   )
-  const [internalId, setInternalId] = useState(
-    variants.find((v) => v.price !== null)?.id ?? ""
-  )
+  const [internalId, setInternalId] = useState(variants[0]?.id ?? "")
   const selectedId =
     controlledId ?? (variants.length === 1 ? variants[0].id : internalId)
   const selected = variants.find((v) => v.id === selectedId)
-  const selectedPricing = selected
-    ? getVariantPricing(selected)
-    : pricing
+  const selectedPricing = selected ? getVariantPricing(selected) : pricing
   const finalPrice = selectedPricing.finalPrice ?? 0
   const canAdd =
     (!variants.length && pricing.finalPrice !== null) ||
@@ -50,26 +57,29 @@ export function AddToCartButton({
       {variants.length > 1 && (
         <label className="grid gap-2 text-xs font-bold tracking-wider text-muted-foreground uppercase">
           Variação
-          <select
-            aria-label="Variação"
+          <Select
             value={selectedId ?? ""}
-            onChange={(e) => choose(e.target.value)}
-            className="h-11 rounded-lg border border-border bg-background px-3 text-sm font-normal normal-case outline-none focus:border-primary"
+            onValueChange={(value) => choose(value ?? "")}
+            items={variants.map((variant) => ({
+              value: variant.id,
+              label: variant.name,
+            }))}
           >
-            <option value="">Selecione uma variação</option>
-            {variants.map((variant) => (
-              <option
-                key={variant.id}
-                value={variant.id}
-                disabled={variant.price === null}
-              >
-                {variant.name}
-                {variant.price === null
-                  ? " — sem preço"
-                  : ` — R$ ${Number(variant.price).toFixed(2).replace(".", ",")}`}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger aria-label="Variação" className="h-11 bg-background">
+              <SelectValue placeholder="Selecione uma variação" />
+            </SelectTrigger>
+            <SelectContent>
+              {variants.map((variant) => (
+                <SelectItem
+                  key={variant.id}
+                  value={variant.id}
+                  disabled={variant.price === null}
+                >
+                  <VariantOption variant={variant} />
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </label>
       )}
       <button
@@ -111,5 +121,35 @@ export function AddToCartButton({
         {added ? "Adicionado ✓" : "Adicionar ao carrinho"}
       </button>
     </div>
+  )
+}
+
+function VariantOption({ variant }: { variant: Product["variants"][number] }) {
+  const pricing = getVariantPricing(variant)
+  return (
+    <span className="flex min-w-0 flex-1 items-center justify-between gap-3">
+      <span className="truncate">{variant.name}</span>
+      <span className="flex shrink-0 items-center gap-2 font-normal">
+        {pricing.hasDiscount ? (
+          <>
+            <span className="text-xs text-muted-foreground line-through">
+              {formatMoney(pricing.originalPrice)}
+            </span>
+            <span className="font-semibold text-primary">
+              {formatMoney(pricing.finalPrice)}
+            </span>
+            <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-accent-foreground">
+              {pricing.discountLabel}
+            </span>
+          </>
+        ) : (
+          <span>
+            {variant.price === null
+              ? "Sem preço"
+              : formatMoney(pricing.finalPrice)}
+          </span>
+        )}
+      </span>
+    </span>
   )
 }
