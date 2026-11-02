@@ -53,23 +53,25 @@ function PageIntro({
   description: string
 }) {
   return (
-    <div className="mb-10 max-w-2xl">
-      <p className="text-[10px] font-bold tracking-[.22em] text-primary uppercase">
-        Catálogo Geeknizado
-      </p>
-      <h1 className="mt-2 text-4xl sm:text-5xl">{title}</h1>
-      <p className="mt-3 text-sm leading-6 text-muted-foreground">
-        {description}
-      </p>
+    <div className="flex flex-col justify-between gap-6 border-b border-border/70 pb-8 md:flex-row md:items-end">
+      <div className="max-w-2xl">
+        <p className="text-[10px] font-bold tracking-[.22em] text-primary uppercase">
+          Catálogo Geeknizado
+        </p>
+        <h1 className="mt-2 text-4xl sm:text-5xl">{title}</h1>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          {description}
+        </p>
+      </div>
     </div>
   )
 }
 
 function EmptyTaxonomy({ label }: { label: string }) {
   return (
-    <p className="rounded-2xl border border-dashed p-10 text-center text-sm text-muted-foreground">
-      {label}
-    </p>
+    <div className="grid min-h-64 place-items-center py-16 text-center">
+      <p className="text-sm text-muted-foreground">{label}</p>
+    </div>
   )
 }
 
@@ -78,12 +80,16 @@ function TaxonomyError({ label }: { label: string }) {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="mx-auto max-w-7xl px-6 py-14">
-        <p
-          role="alert"
-          className="rounded-2xl border border-dashed p-10 text-center text-sm text-muted-foreground"
-        >
-          {label}
-        </p>
+        <div className="grid min-h-64 place-items-center py-16 text-center">
+          <div>
+            <p className="text-[10px] font-bold tracking-[.22em] text-destructive uppercase">
+              Falha no catálogo
+            </p>
+            <p role="alert" className="mt-3 text-sm text-muted-foreground">
+              {label}
+            </p>
+          </div>
+        </div>
       </main>
       <Footer />
     </div>
