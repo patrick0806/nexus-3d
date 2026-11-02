@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   description: "Explore as categorias de peças impressas em 3D da Geeknizado.",
 }
 
+export const dynamic = "force-dynamic"
+
 export default async function CategoriesPage() {
   let categories: Awaited<ReturnType<typeof listCategories>>["content"] = []
   let loadError = false

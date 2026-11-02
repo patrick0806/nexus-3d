@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   description: "Explore os temas de peças impressas em 3D da Geeknizado.",
 }
 
+export const dynamic = "force-dynamic"
+
 export default async function ThemesPage() {
   let themes
   try {
