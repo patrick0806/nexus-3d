@@ -12,7 +12,7 @@ export function TaxonomyCardGrid({
   type: "category" | "theme"
 }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5 py-10 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => {
         const href =
           type === "category"
