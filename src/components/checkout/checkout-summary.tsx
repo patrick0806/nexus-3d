@@ -52,6 +52,7 @@ export function CheckoutSummary({
                   alt=""
                   width={56}
                   height={56}
+                  unoptimized
                   className="size-full object-cover"
                 />
               ) : (
