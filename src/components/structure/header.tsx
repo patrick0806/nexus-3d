@@ -17,14 +17,14 @@ export function Header() {
   }
   return (
     <header className="sticky top-0 z-20 w-full overflow-x-clip border-b border-border/70 bg-background/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl min-w-0 items-center justify-between gap-2 px-4 sm:gap-6 sm:px-6">
+      <div className="mx-auto flex min-h-16 max-w-7xl min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-0 px-4 py-2 sm:h-16 sm:flex-nowrap sm:gap-6 sm:px-6 sm:py-0">
         <Link
           href="/"
           className="shrink-0 font-display text-lg tracking-[.16em]"
         >
           GEEKNIZADO
         </Link>
-        <nav className="flex min-w-0 items-center gap-2 text-[10px] font-bold tracking-[.06em] text-muted-foreground uppercase sm:gap-6 sm:text-[11px] sm:tracking-[.12em]">
+        <nav className="order-3 flex basis-full items-center justify-center gap-4 py-1 text-[10px] font-bold tracking-[.06em] text-muted-foreground uppercase sm:order-none sm:basis-auto sm:justify-start sm:gap-6 sm:py-0 sm:text-[11px] sm:tracking-[.12em]">
           <Link
             href="/categorias"
             className="transition-colors hover:text-primary"
@@ -50,7 +50,7 @@ export function Header() {
                 href="/conta"
                 className="flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-bold text-muted-foreground transition-colors hover:bg-secondary hover:text-primary sm:px-3"
               >
-                <span className="max-w-28 truncate">
+                <span className="max-w-20 truncate sm:max-w-28">
                   {user.name || "Minha conta"}
                 </span>
               </Link>
