@@ -43,7 +43,7 @@ export default function AccountOrderDetailPage() {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      apiRequest<Order>({ method: "GET", url: `/orders/${orderNumber}` })
+      apiRequest<Order>({ method: "GET", url: `/v1/orders/${orderNumber}` })
         .then(setOrder)
         .catch(() => setNotFound(true))
         .finally(() => setLoading(false))
@@ -123,32 +123,32 @@ export default function AccountOrderDetailPage() {
             {(order.shippingMethod ||
               order.melhorEnvioStatus ||
               order.trackingCode) && (
-                <section className="mt-6 rounded-xl border border-border bg-card p-5">
-                  <p className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
-                    Entrega
-                  </p>
-                  <div className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
-                    <div>
-                      <span className="text-muted-foreground">Frete</span>
-                      <p className="mt-1 font-medium">
-                        {order.shippingMethod ?? "Não informado"}
-                      </p>
-                    </div>
-                    <div>
-                      <span className="text-muted-foreground">Status</span>
-                      <p className="mt-1 font-medium">
-                        {shippingStatusLabel(order.melhorEnvioStatus)}
-                      </p>
-                    </div>
-                    <div>
-                      <span className="text-muted-foreground">Rastreio</span>
-                      <p className="mt-1 font-medium">
-                        {order.trackingCode ?? "Ainda não disponível"}
-                      </p>
-                    </div>
+              <section className="mt-6 rounded-xl border border-border bg-card p-5">
+                <p className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
+                  Entrega
+                </p>
+                <div className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
+                  <div>
+                    <span className="text-muted-foreground">Frete</span>
+                    <p className="mt-1 font-medium">
+                      {order.shippingMethod ?? "Não informado"}
+                    </p>
                   </div>
-                </section>
-              )}
+                  <div>
+                    <span className="text-muted-foreground">Status</span>
+                    <p className="mt-1 font-medium">
+                      {shippingStatusLabel(order.melhorEnvioStatus)}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Rastreio</span>
+                    <p className="mt-1 font-medium">
+                      {order.trackingCode ?? "Ainda não disponível"}
+                    </p>
+                  </div>
+                </div>
+              </section>
+            )}
             <section className="mt-8 grid gap-3">
               {(order.items ?? []).map((item) => {
                 const itemData = item as typeof item & {

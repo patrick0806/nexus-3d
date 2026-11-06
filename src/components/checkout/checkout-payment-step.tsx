@@ -31,6 +31,11 @@ export function CheckoutPaymentStep() {
             <Select
               value={field.value}
               onValueChange={(value) => field.onChange(value as PaymentMethod)}
+              items={[
+                { value: "PIX", label: "PIX" },
+                { value: "BOLETO", label: "Boleto" },
+                { value: "CREDIT_CARD", label: "Cartão de crédito" },
+              ]}
             >
               <SelectTrigger className="h-11 bg-background font-normal normal-case">
                 <SelectValue placeholder="Selecione uma forma" />

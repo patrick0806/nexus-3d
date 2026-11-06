@@ -58,6 +58,7 @@ export function AdminVariantEditor({
         name: newName.trim(),
         sku: newSku.trim() || undefined,
         price: newPrice,
+        stock: 0,
         isActive: true,
         attributes: {},
       })
@@ -199,6 +200,7 @@ function VariantCard({
               alt={variant.images[0].altText ?? variant.name}
               width={64}
               height={64}
+              unoptimized
               className="size-full object-cover"
             />
           ) : (
@@ -235,7 +237,7 @@ function VariantCard({
         </Button>
       </div>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[90vh] w-[calc(100%-1rem)] max-w-5xl overflow-y-auto p-5 sm:p-6">
+        <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100%-1rem)] max-w-none overflow-y-auto p-5 sm:w-[92vw] sm:max-w-6xl sm:p-6">
           <DialogHeader>
             <DialogTitle className="pr-8 text-lg leading-tight">
               Editar variação: {variant.name}
@@ -244,8 +246,8 @@ function VariantCard({
               </span>
             </DialogTitle>
           </DialogHeader>
-          <Tabs defaultValue="details">
-            <TabsList variant="line">
+          <Tabs defaultValue="details" className="w-full">
+            <TabsList variant="line" className="w-full justify-start">
               <TabsTrigger value="details">Dados da variação</TabsTrigger>
               <TabsTrigger value="images">Imagens</TabsTrigger>
             </TabsList>

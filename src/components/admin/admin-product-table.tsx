@@ -46,6 +46,7 @@ export function AdminProductTable({
                       alt=""
                       width={48}
                       height={48}
+                      unoptimized
                       className="size-full object-cover"
                     />
                   ) : (

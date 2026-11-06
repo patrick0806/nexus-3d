@@ -12,11 +12,7 @@ export function ProductCard({ product }: { product: Product }) {
   const variants = (product.variants ?? []).filter(
     (v) => v.isActive !== false && v.status !== "ARCHIVED"
   )
-  const [selectedId, setSelectedId] = useState(
-    variants.length === 1
-      ? (variants.find((v) => v.price !== null)?.id ?? "")
-      : ""
-  )
+  const [selectedId, setSelectedId] = useState(variants[0]?.id ?? "")
   const selected = variants.find((v) => v.id === selectedId)
   const image =
     selected?.images?.[0] ??
@@ -35,9 +31,9 @@ export function ProductCard({ product }: { product: Product }) {
   const pricing = selected
     ? getProductPricing(product, selected)
     : getProductPricing({
-      ...product,
-      price: productPrice ?? Number.NaN,
-    })
+        ...product,
+        price: productPrice ?? Number.NaN,
+      })
 
   return (
     <article className="group overflow-hidden rounded-2xl border border-border/80 bg-card transition-colors hover:border-primary/50">
