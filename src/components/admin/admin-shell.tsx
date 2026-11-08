@@ -23,6 +23,11 @@ const modules = [
   { href: "/admin/temas", label: "Temas", icon: RiPriceTag3Line },
   { href: "/admin/cupons", label: "Cupons", icon: RiCoupon3Line },
   { href: "/admin/usuarios", label: "Usuários", icon: RiUser3Line },
+  {
+    href: "/admin/administradores",
+    label: "Administradores",
+    icon: RiUser3Line,
+  },
   { href: "/admin/metricas", label: "Métricas", icon: RiBarChart2Line },
 ]
 
