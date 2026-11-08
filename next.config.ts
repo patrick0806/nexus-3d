@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "nexus-3d.s3.us-east-1.amazonaws.com",
         port: "",
-        pathname: "/PROD/**",
+        pathname: "/**",
       },
       {
         protocol: "https",
