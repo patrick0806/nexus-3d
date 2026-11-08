@@ -198,6 +198,7 @@ function VariantCard({
             <Image
               src={variant.images[0].url}
               alt={variant.images[0].altText ?? variant.name}
+              unoptimized
               width={64}
               height={64}
               className="size-full object-cover"
