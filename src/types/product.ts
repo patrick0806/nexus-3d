@@ -36,6 +36,9 @@ export type Product = {
   slug: string
   description?: string | null
   sku: string
+  width?: string | number | null
+  height?: string | number | null
+  length?: string | number | null
   price: number
   discountType?: "PERCENTAGE" | "FIXED" | null
   discountValue?: number | null

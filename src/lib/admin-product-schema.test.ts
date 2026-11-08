@@ -14,7 +14,7 @@ const validProduct = {
   price: "49.90",
   height: "10",
   width: "10",
-  depth: "10",
+  length: "10",
   images: [image()],
 }
 

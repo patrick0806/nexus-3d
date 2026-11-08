@@ -4,6 +4,7 @@ import {
   RiArrowLeftSLine,
   RiArrowRightSLine,
   RiBox3Line,
+  RiRulerLine,
 } from "@remixicon/react"
 import { useState } from "react"
 import Image from "next/image"
@@ -31,6 +32,7 @@ export function ProductDetails({ product }: { product: Product }) {
     setVariantId(id)
     setImageIndex(0)
   }
+  const dimensions = getProductDimensions(product)
   return (
     <div className="mt-8 grid gap-10 lg:grid-cols-2">
       <div>
@@ -123,6 +125,38 @@ export function ProductDetails({ product }: { product: Product }) {
           {product.description ||
             `Peça impressa em 3D para transformar seu espaço. Cada detalhe foi pensado para acompanhar sua mesa, sua coleção e suas histórias.`}
         </p>
+        {dimensions.length > 0 && (
+          <section
+            aria-labelledby="product-dimensions-title"
+            className="mt-6 rounded-2xl border border-border bg-card/60 p-4"
+          >
+            <div className="flex items-center gap-2">
+              <RiRulerLine className="size-5 text-primary" aria-hidden="true" />
+              <h2
+                id="product-dimensions-title"
+                className="text-sm font-bold tracking-[.12em] uppercase"
+              >
+                Medidas do produto
+              </h2>
+            </div>
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              {dimensions.map(({ label, value }) => (
+                <div
+                  key={label}
+                  className="rounded-xl border border-border bg-background px-3 py-3"
+                >
+                  <p className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
+                    {label}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold">{value}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-muted-foreground">
+              Medidas aproximadas conforme o cadastro do produto.
+            </p>
+          </section>
+        )}
         <AddToCartButton
           product={product}
           selectedVariantId={variantId}
@@ -135,4 +169,21 @@ export function ProductDetails({ product }: { product: Product }) {
       </div>
     </div>
   )
+}
+
+function getProductDimensions(product: Product) {
+  const fields = [
+    { key: "height", label: "Altura" },
+    { key: "width", label: "Largura" },
+    { key: "length", label: "Comprimento" },
+  ] as const
+
+  return fields.flatMap(({ key, label }) => {
+    const value = product[key]
+    if (value === undefined || value === null || String(value).trim() === "") {
+      return []
+    }
+
+    return [{ label, value: String(value) }]
+  })
 }
