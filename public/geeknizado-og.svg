@@ -1,9 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">Geeknizado</title>
   <desc id="desc">Peças impressas em 3D para RPG, decoração e setups.</desc>
-  <rect width="1200" height="630" fill="#101014"/>
-  <circle cx="180" cy="315" r="92" fill="#f2b84b"/>
-  <path d="M135 315h90M180 270v90" stroke="#101014" stroke-width="22" stroke-linecap="round"/>
-  <text x="320" y="300" fill="#fff" font-family="Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="8">GEEKNIZADO</text>
-  <text x="326" y="370" fill="#f2b84b" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">PEÇAS PARA O SEU UNIVERSO</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse"><stop stop-color="#11111d"/><stop offset="1" stop-color="#28203b"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(310 270) rotate(45) scale(330)" gradientUnits="userSpaceOnUse"><stop stop-color="#62d4c8" stop-opacity=".28"/><stop offset="1" stop-color="#62d4c8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="d20top" x1="200" y1="90" x2="450" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe697"/><stop offset="1" stop-color="#d8842d"/></linearGradient>
+    <linearGradient id="d20side" x1="320" y1="310" x2="500" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#c45b43"/><stop offset="1" stop-color="#67325a"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".42"/></filter>
+  </defs>
+  <rect width="1200" height="630" rx="28" fill="url(#bg)"/>
+  <circle cx="260" cy="250" r="280" fill="url(#glow)"/>
+  <path d="M0 540c160-78 285-72 420 4 116 65 245 68 390-5 139-70 262-74 390-7v98H0z" fill="#0c0c16" opacity=".72"/>
+  <g filter="url(#shadow)">
+    <ellipse cx="315" cy="500" rx="165" ry="30" fill="#05050b" opacity=".7"/>
+    <path d="m315 80 153 88v176l-153 88-153-88V168z" fill="#251e3d" stroke="#62d4c8" stroke-width="5"/>
+    <path d="m315 80 153 88-153 88-153-88z" fill="url(#d20top)" stroke="#fff0bd" stroke-width="3"/>
+    <path d="M315 256v176l153-88V168z" fill="url(#d20side)" stroke="#ffd27b" stroke-width="3"/>
+    <path d="M315 256 162 168v176l153 88z" fill="#e66a8b" stroke="#ffd27b" stroke-width="3"/>
+    <path d="m315 80-38 176m38-176 38 176M162 168l153 88 153-88M162 344l153-88 153 88M315 256v176" fill="none" stroke="#fff4d6" stroke-width="4" stroke-linejoin="round" opacity=".9"/>
+    <text x="315" y="218" fill="#171522" font-family="Arial, sans-serif" font-size="72" font-weight="800" text-anchor="middle">20</text>
+    <text x="265" y="350" fill="#fff4d6" font-family="Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">3D</text>
+  </g>
+  <g fill="#f4b942"><circle cx="104" cy="120" r="7"/><circle cx="520" cy="120" r="5"/><circle cx="535" cy="420" r="8"/></g>
+  <g fill="#62d4c8"><path d="m100 405 8 17 18 2-13 12 4 18-17-9-17 9 4-18-13-12 18-2z"/><path d="m525 210 6 12 13 1-10 9 3 13-12-7-12 7 3-13-10-9 13-1z"/></g>
+  <text x="625" y="245" fill="#f8f2e6" font-family="Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="7">GEEKNIZADO</text>
+  <text x="630" y="315" fill="#f4b942" font-family="Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="4">PEÇAS PARA O SEU UNIVERSO</text>
+  <text x="630" y="370" fill="#c9c2d9" font-family="Arial, sans-serif" font-size="25">RPG · GAMES · DECORAÇÃO · SETUPS</text>
+  <path d="M630 405h420" stroke="#62d4c8" stroke-width="3" stroke-linecap="round" opacity=".8"/>
 </svg>
