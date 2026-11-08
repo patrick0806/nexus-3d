@@ -17,6 +17,7 @@ import {
   confirmAdminMfa,
   enrollAdminMfa,
   signIn,
+  signOut,
   verifyMfa,
   verifyMfaRecovery,
   type MfaEnrollment,
@@ -147,9 +148,11 @@ export function LoginForm() {
       const result =
         step === "setup" ? await confirmAdminMfa(otp) : await verifyMfa(otp)
       setOtp("")
-      if (result.recoveryCodes?.length) setRecoveryCodes(result.recoveryCodes)
-      if (result.recoveryCodes?.length) setMfaComplete(true)
-      else await finishLogin()
+      if (result.recoveryCodes?.length) {
+        setRecoveryCodes(result.recoveryCodes)
+        setEnrollment(null)
+        setMfaComplete(true)
+      } else await finishLogin()
     } catch (cause) {
       setMfaError(
         errorMessage(
@@ -177,6 +180,56 @@ export function LoginForm() {
     } finally {
       setMfaSubmitting(false)
     }
+  }
+
+  async function returnToLogin() {
+    try {
+      await signOut()
+    } finally {
+      queryClient.removeQueries({ queryKey: sessionQueryKey })
+      router.push("/entrar")
+    }
+  }
+
+  if (mfaComplete && recoveryCodes) {
+    return (
+      <div className="mt-8 grid gap-5">
+        <div>
+          <p className="text-sm font-semibold">Autenticador ativado</p>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            Guarde estes códigos de recuperação. Eles só serão exibidos agora.
+          </p>
+        </div>
+        <div className="rounded-xl border border-primary/30 bg-primary/5 p-4">
+          <code className="block font-mono text-sm whitespace-pre-wrap">
+            {recoveryCodes.join("\n")}
+          </code>
+          <button
+            type="button"
+            className="mt-4 text-sm font-semibold text-primary hover:underline"
+            onClick={() =>
+              void navigator.clipboard.writeText(recoveryCodes.join("\n"))
+            }
+          >
+            Copiar códigos
+          </button>
+        </div>
+        <Button
+          type="button"
+          onClick={() => void finishLogin()}
+          className="h-12 rounded-lg bg-primary text-sm font-bold text-primary-foreground"
+        >
+          Continuar para o painel
+        </Button>
+        <button
+          type="button"
+          className="text-sm font-semibold text-muted-foreground hover:text-primary"
+          onClick={() => void returnToLogin()}
+        >
+          Voltar ao login
+        </button>
+      </div>
+    )
   }
 
   if (step !== "login") {
@@ -282,26 +335,6 @@ export function LoginForm() {
           >
             Voltar para o código do aplicativo
           </button>
-        )}
-        {recoveryCodes && (
-          <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm">
-            <p className="font-bold">Códigos de recuperação</p>
-            <p className="mt-1 text-muted-foreground">
-              Guarde estes códigos. Eles só são exibidos agora.
-            </p>
-            <code className="mt-3 block font-mono text-xs whitespace-pre-wrap">
-              {recoveryCodes.join("\n")}
-            </code>
-            <button
-              type="button"
-              className="mt-3 font-semibold text-primary hover:underline"
-              onClick={() =>
-                void navigator.clipboard.writeText(recoveryCodes.join("\n"))
-              }
-            >
-              Copiar códigos
-            </button>
-          </div>
         )}
         <Link
           href="/entrar"
