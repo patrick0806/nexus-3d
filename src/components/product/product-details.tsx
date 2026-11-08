@@ -42,7 +42,6 @@ export function ProductDetails({ product }: { product: Product }) {
               src={image.url}
               alt={image.altText ?? product.name}
               fill
-              unoptimized
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
               priority
@@ -78,7 +77,6 @@ export function ProductDetails({ product }: { product: Product }) {
                     src={item.url}
                     alt={`${product.name} — imagem ${index + 1}`}
                     fill
-                    unoptimized
                     sizes="64px"
                     className="object-cover"
                   />

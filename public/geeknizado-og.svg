@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Geeknizado</title>
+  <desc id="desc">Peças impressas em 3D para RPG, decoração e setups.</desc>
+  <rect width="1200" height="630" fill="#101014"/>
+  <circle cx="180" cy="315" r="92" fill="#f2b84b"/>
+  <path d="M135 315h90M180 270v90" stroke="#101014" stroke-width="22" stroke-linecap="round"/>
+  <text x="320" y="300" fill="#fff" font-family="Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="8">GEEKNIZADO</text>
+  <text x="326" y="370" fill="#f2b84b" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">PEÇAS PARA O SEU UNIVERSO</text>
+</svg>

@@ -200,7 +200,6 @@ function VariantCard({
               alt={variant.images[0].altText ?? variant.name}
               width={64}
               height={64}
-              unoptimized
               className="size-full object-cover"
             />
           ) : (

@@ -24,10 +24,10 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/images/nexus-hero-v2.png",
-        width: 1536,
-        height: 1024,
-        alt: "Peças Geeknizado em um setup de RPG",
+        url: "/geeknizado-og.svg",
+        width: 1200,
+        height: 630,
+        alt: "Geeknizado — peças impressas em 3D",
       },
     ],
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: "Geeknizado | Peças impressas em 3D",
     description:
       "Peças impressas em 3D para mesas de RPG, decoração e setups gamer.",
-    images: ["/images/nexus-hero-v2.png"],
+    images: ["/geeknizado-og.svg"],
   },
   robots: { index: true, follow: true },
 }

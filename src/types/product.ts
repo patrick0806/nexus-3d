@@ -16,6 +16,7 @@ export type ProductVariant = {
   sku?: string | null
   attributes?: Record<string, string>
   price: number | null
+  stock?: number | null
   discount?: number | string | null
   discountType?: "PERCENTAGE" | "FIXED"
   isActive: boolean
@@ -48,6 +49,8 @@ export type Product = {
   themeId?: string | null
   theme?: Theme | null
   isActive: boolean
+  createdAt?: string
+  updatedAt?: string
   stock?: number | null
   images: Array<{
     id?: string
