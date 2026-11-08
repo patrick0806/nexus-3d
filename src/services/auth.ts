@@ -10,11 +10,59 @@ export type EmailVerificationResponse = {
   email?: string
 }
 
+export type SignInResponse = {
+  mfaRequired?: boolean
+  mfaSetupRequired?: boolean
+}
+
+export type MfaEnrollment = {
+  issuer: string
+  account: string
+  secret: string
+  otpauthUri: string
+}
+
+export type MfaConfirmationResponse = {
+  mfaVerified: true
+  recoveryCodes?: string[]
+}
+
 export function signIn(data: { email: string; password: string }) {
-  return apiRequest({
+  return apiRequest<SignInResponse>({
     method: "POST",
     url: "/v1/auth/sign-in",
     data,
+  })
+}
+
+export function enrollAdminMfa() {
+  return apiRequest<MfaEnrollment>({
+    method: "POST",
+    url: "/v1/auth/admin/mfa/enroll",
+  })
+}
+
+export function confirmAdminMfa(code: string) {
+  return apiRequest<MfaConfirmationResponse>({
+    method: "POST",
+    url: "/v1/auth/admin/mfa/confirm",
+    data: { code },
+  })
+}
+
+export function verifyMfa(code: string) {
+  return apiRequest<{ mfaVerified: true; recoveryCodes?: string[] }>({
+    method: "POST",
+    url: "/v1/auth/mfa/verify",
+    data: { code },
+  })
+}
+
+export function verifyMfaRecovery(recoveryCode: string) {
+  return apiRequest<{ mfaVerified: true }>({
+    method: "POST",
+    url: "/v1/auth/mfa/recovery",
+    data: { recoveryCode },
   })
 }
 

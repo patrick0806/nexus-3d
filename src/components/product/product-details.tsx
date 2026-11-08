@@ -152,9 +152,6 @@ export function ProductDetails({ product }: { product: Product }) {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-xs text-muted-foreground">
-              Medidas aproximadas conforme o cadastro do produto.
-            </p>
           </section>
         )}
         <AddToCartButton
