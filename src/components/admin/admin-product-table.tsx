@@ -44,9 +44,9 @@ export function AdminProductTable({
                     <Image
                       src={product.images[0].url}
                       alt=""
+                      unoptimized
                       width={48}
                       height={48}
-                      unoptimized
                       className="size-full object-cover"
                     />
                   ) : (

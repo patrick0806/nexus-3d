@@ -60,7 +60,7 @@ export function AdminProductForm({
       price: 0,
       height: "",
       width: "",
-      depth: "",
+      length: "",
       images: [],
     },
   })
@@ -92,11 +92,9 @@ export function AdminProductForm({
         price: values.price,
         stock: 0,
         discount: 0,
-        attributes: {
-          height: values.height,
-          width: values.width,
-          depth: values.depth,
-        },
+        height: values.height,
+        width: values.width,
+        length: values.length,
         categoryId: values.categoryId,
         themeId: values.themeId || null,
       })) as CreatedProduct
@@ -253,8 +251,8 @@ export function AdminProductForm({
         <Field label="Largura" error={fieldError("width")}>
           <Input {...register("width")} className="h-11 bg-background" />
         </Field>
-        <Field label="Profundidade" error={fieldError("depth")}>
-          <Input {...register("depth")} className="h-11 bg-background" />
+        <Field label="Comprimento" error={fieldError("length")}>
+          <Input {...register("length")} className="h-11 bg-background" />
         </Field>
         <Field
           label="Descrição"

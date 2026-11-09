@@ -24,7 +24,7 @@ export const adminProductSchema = z.object({
     .min(0, "O preço não pode ser negativo."),
   height: z.string().trim().min(1, "Informe a altura."),
   width: z.string().trim().min(1, "Informe a largura."),
-  depth: z.string().trim().min(1, "Informe a profundidade."),
+  length: z.string().trim().min(1, "Informe o comprimento."),
   images: z
     .array(imageFile)
     .min(1, "Adicione pelo menos uma imagem.")

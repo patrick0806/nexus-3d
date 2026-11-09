@@ -43,6 +43,9 @@ export function AdminProductGeneralForm({
     defaultValues: {
       name: product.name,
       description: product.description ?? "",
+      height: String(product.height ?? ""),
+      width: String(product.width ?? ""),
+      length: String(product.length ?? ""),
       categoryId: product.categoryId,
       themeId: product.themeId ?? product.theme?.id ?? "",
       status:
@@ -147,6 +150,15 @@ export function AdminProductGeneralForm({
           rows={6}
           className="bg-background"
         />
+      </Field>
+      <Field label="Altura" error={error("height")}>
+        <Input {...register("height")} className="h-11 bg-background" />
+      </Field>
+      <Field label="Largura" error={error("width")}>
+        <Input {...register("width")} className="h-11 bg-background" />
+      </Field>
+      <Field label="Comprimento" error={error("length")}>
+        <Input {...register("length")} className="h-11 bg-background" />
       </Field>
       <Button
         type="submit"

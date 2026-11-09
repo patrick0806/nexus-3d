@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next"
 
 import { getCachedProducts } from "@/lib/api/server"
 import { absoluteUrl } from "@/lib/seo"
+import { listCategories } from "@/services/categories"
+import { listThemes } from "@/services/themes"
 
 export const dynamic = "force-dynamic"
 
@@ -9,6 +11,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
     "/",
     "/produtos",
+    "/categorias",
+    "/temas",
     "/sobre",
     "/contato",
     "/suporte",
@@ -18,8 +22,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/cookies",
   ]
   let products: Awaited<ReturnType<typeof getCachedProducts>>["content"] = []
+  let categories: Awaited<ReturnType<typeof listCategories>>["content"] = []
+  let themes: Awaited<ReturnType<typeof listThemes>>["content"] = []
   try {
-    const firstPage = await getCachedProducts({ page: 1, pageSize: 100 })
+    const [firstPage, categoryResponse, themeResponse] = await Promise.all([
+      getCachedProducts({ page: 1, pageSize: 100 }),
+      listCategories(),
+      listThemes(),
+    ])
     const remainingPages = await Promise.all(
       Array.from(
         { length: Math.max(0, firstPage.totalPages - 1) },
@@ -29,6 +39,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     products = [firstPage, ...remainingPages]
       .flatMap((page) => page.content)
       .filter((product) => product.isActive)
+    categories = categoryResponse.content.filter((category) => category.isActive)
+    themes = themeResponse.content.filter((theme) => theme.isActive)
   } catch {
     products = []
   }
@@ -43,9 +55,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...products.map((product) => ({
       url: absoluteUrl(`/produtos/${product.slug}`),
-      lastModified: new Date(),
+      ...(product.updatedAt ? { lastModified: product.updatedAt } : {}),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
+    ...categories.flatMap((category) =>
+      category.slug
+        ? [{
+            url: absoluteUrl(`/categorias/${category.slug}`),
+            changeFrequency: "weekly" as const,
+            priority: 0.7,
+          }]
+        : []
+    ),
+    ...themes.flatMap((theme) =>
+      theme.slug
+        ? [{
+            url: absoluteUrl(`/temas/${theme.slug}`),
+            changeFrequency: "weekly" as const,
+            priority: 0.7,
+          }]
+        : []
+    ),
   ]
 }

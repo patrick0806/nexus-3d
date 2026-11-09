@@ -194,7 +194,6 @@ export function AdminProductGallery({
                 alt={image.altText ?? productName}
                 width={240}
                 height={240}
-                unoptimized
                 className="aspect-square w-full rounded-lg border border-border object-cover"
               />
               <div className="flex justify-between gap-1">

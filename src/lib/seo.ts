@@ -1,6 +1,12 @@
-export const siteUrl = new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-)
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim()
+
+if (!configuredSiteUrl && process.env.NODE_ENV === "production") {
+    throw new Error(
+        "NEXT_PUBLIC_SITE_URL must be defined in production for canonical URLs and SEO metadata."
+    )
+}
+
+export const siteUrl = new URL(configuredSiteUrl ?? "http://localhost:3000")
 
 export function absoluteUrl(path: string) {
     return new URL(path, siteUrl).toString()

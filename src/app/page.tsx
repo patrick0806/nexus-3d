@@ -19,9 +19,8 @@ export default async function HomePage() {
           url: absoluteUrl("/"),
           description:
             "Peças impressas em 3D para mesas de RPG, decoração, coleções e setups gamer.",
-          logo: absoluteUrl("/favicon.ico"),
-          image:
-            "https://nexus-3d.s3.us-east-1.amazonaws.com/PROD/banners/nexus-hero-v2.png",
+          logo: absoluteUrl("/icon.svg"),
+          image: absoluteUrl("/geeknizado-og.svg"),
           areaServed: "BR",
           sameAs: [],
         }}

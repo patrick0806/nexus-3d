@@ -50,9 +50,9 @@ export function CheckoutSummary({
                 <Image
                   src={item.imageUrl}
                   alt=""
+                  unoptimized
                   width={56}
                   height={56}
-                  unoptimized
                   className="size-full object-cover"
                 />
               ) : (

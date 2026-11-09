@@ -63,11 +63,26 @@ export default async function ProductDetailPage({
     }
     if (!product) notFound()
 
-    const pricing = getProductPricing(product)
-    const sellableVariants = product.variants;
-    const prices = sellableVariants
-        .map((variant) => Number(variant.price))
-        .filter(Number.isFinite)
+    const sellableVariants = product.variants.filter(
+        (variant) => variant.isActive !== false && variant.status !== "ARCHIVED"
+    )
+    const variantOffers = sellableVariants
+        .map((variant) => ({ variant, pricing: getProductPricing(product, variant) }))
+        .filter(({ pricing }) => pricing.finalPrice !== null)
+    const productPricing = getProductPricing(product)
+    const prices = variantOffers
+        .map(({ pricing }) => pricing.finalPrice)
+        .filter((price): price is number => price !== null)
+    const stockValues = sellableVariants
+        .map((variant) => variant.stock)
+        .filter((stock): stock is number => typeof stock === "number" && Number.isFinite(stock))
+    const availability = !sellableVariants.length
+        ? "https://schema.org/OutOfStock"
+        : stockValues.length > 0
+          ? stockValues.some((stock) => stock > 0)
+              ? "https://schema.org/InStock"
+              : "https://schema.org/OutOfStock"
+          : "https://schema.org/InStock"
     const productJsonLd: Record<string, unknown> = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -79,7 +94,7 @@ export default async function ProductDetailPage({
         sku: product.sku,
         brand: { "@type": "Brand", name: "Geeknizado" },
         url: absoluteUrl(`/produtos/${product.slug}`),
-        image: product.images.map((image) => image.url),
+        image: product.images.map((image) => image.url).filter(Boolean),
         offers:
             prices.length > 1
                 ? {
@@ -88,16 +103,16 @@ export default async function ProductDetailPage({
                     lowPrice: Math.min(...prices),
                     highPrice: Math.max(...prices),
                     offerCount: prices.length,
-                    availability: "https://schema.org/InStock",
+                    availability,
+                    seller: { "@type": "Organization", name: "Geeknizado" },
                     url: absoluteUrl(`/produtos/${product.slug}`),
                 }
                 : {
                     "@type": "Offer",
                     priceCurrency: "BRL",
-                    price: pricing.finalPrice ?? prices[0] ?? 0,
-                    availability: sellableVariants.length
-                        ? "https://schema.org/InStock"
-                        : "https://schema.org/OutOfStock",
+                    price: productPricing.finalPrice ?? prices[0] ?? 0,
+                    availability,
+                    seller: { "@type": "Organization", name: "Geeknizado" },
                     url: absoluteUrl(`/produtos/${product.slug}`),
                 },
     }

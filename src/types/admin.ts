@@ -13,6 +13,7 @@ export type AdminUser = {
   phoneNumber?: string | null
   role: AdminRole
   isActive: boolean
+  mfaEnabled?: boolean
   createdAt?: string
   updatedAt?: string
 }

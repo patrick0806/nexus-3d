@@ -20,6 +20,10 @@ function normalizeProduct(product: Product): Product {
   }
   const variants = (raw.variants ?? []).map((variant) => ({
     ...variant,
+    stock:
+      "stock" in variant && variant.stock != null
+        ? Number(variant.stock)
+        : variant.stock,
     price:
       variant.price === null || variant.price === undefined
         ? null
