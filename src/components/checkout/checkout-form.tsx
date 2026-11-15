@@ -320,8 +320,12 @@ export function CheckoutForm() {
 
   return (
     <FormProvider {...methods}>
-      <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-        <form onSubmit={handleSubmit(submit)} noValidate className="grid gap-6">
+      <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <form
+          onSubmit={handleSubmit(submit)}
+          noValidate
+          className="grid min-w-0 gap-6"
+        >
           <CheckoutStepper currentStep={currentStep} />
           {currentStep === 0 && <CheckoutPersonalStep />}
           {currentStep === 1 && (

@@ -35,7 +35,7 @@ export function CheckoutSummary({
   onSubmit,
 }: CheckoutSummaryProps) {
   return (
-    <aside className="order-last h-fit rounded-2xl border border-border bg-card p-6 lg:sticky lg:top-24 lg:order-0">
+    <aside className="h-fit min-w-0 rounded-2xl border border-border bg-card p-4 lg:sticky lg:top-24 lg:p-6">
       <p className="text-xs font-bold tracking-widest text-primary uppercase">
         Resumo da compra
       </p>
@@ -62,7 +62,9 @@ export function CheckoutSummary({
               )}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium">{item.name}</p>
+              <p className="line-clamp-2 text-sm font-medium break-words">
+                {item.name}
+              </p>
               {item.variantName && (
                 <p className="mt-1 truncate text-xs text-muted-foreground">
                   Variação: {item.variantName}
@@ -71,8 +73,18 @@ export function CheckoutSummary({
               <p className="mt-1 text-xs text-muted-foreground">
                 Quantidade: {item.quantity}
               </p>
-              <p className="mt-1 text-xs text-primary">
-                {money(item.price)} cada
+              <p className="mt-1 flex flex-wrap items-center gap-1 text-xs text-primary">
+                {item.discountLabel && (
+                  <span className="rounded bg-accent/20 px-1.5 py-0.5 font-bold text-accent-foreground">
+                    {item.discountLabel}
+                  </span>
+                )}
+                {item.originalPrice && (
+                  <span className="text-muted-foreground line-through">
+                    {money(item.originalPrice)}
+                  </span>
+                )}
+                <span>{money(item.price)} cada</span>
               </p>
             </div>
           </div>

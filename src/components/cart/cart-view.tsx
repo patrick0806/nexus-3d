@@ -63,9 +63,9 @@ export function CartView() {
         {items.map((item) => (
           <article
             key={`${item.productId}-${item.variantId}`}
-            className="flex gap-4 rounded-xl border border-border bg-card p-4"
+            className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 rounded-xl border border-border bg-card p-3 sm:flex sm:gap-4 sm:p-4"
           >
-            <div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary">
+            <div className="grid size-[5.5rem] shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary sm:size-24">
               {item.imageUrl ? (
                 <img
                   src={item.imageUrl}
@@ -76,10 +76,10 @@ export function CartView() {
                 <span className="text-primary">◈</span>
               )}
             </div>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 sm:flex-1">
               <Link
                 href={`/produtos/${item.slug}`}
-                className="font-display text-lg hover:text-primary"
+                className="block font-display text-base leading-tight hover:text-primary sm:text-lg"
               >
                 {item.name}
               </Link>
@@ -161,13 +161,16 @@ export function CartView() {
                 </button>
               </div>
             </div>
-            <strong className="font-display text-primary">
+            <strong className="col-span-2 flex items-center justify-between border-t border-border pt-3 font-display text-primary sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right">
+              <span className="font-sans text-xs font-normal text-muted-foreground sm:hidden">
+                Subtotal do item
+              </span>
               {money(item.price * item.quantity)}
             </strong>
           </article>
         ))}
       </div>
-      <aside className="h-fit rounded-2xl border border-border bg-card p-6">
+      <aside className="h-fit rounded-2xl border border-border bg-card p-4 sm:p-6">
         <p className="text-xs font-bold tracking-widest text-primary uppercase">
           Resumo
         </p>

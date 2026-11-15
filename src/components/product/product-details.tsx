@@ -9,7 +9,10 @@ import {
 import { useState } from "react"
 import Image from "next/image"
 import type { Product } from "@/types/product"
-import { AddToCartButton } from "@/components/add-to-cart-button"
+import {
+  AddToCartButton,
+  ProductVariantSelector,
+} from "@/components/add-to-cart-button"
 import { ShippingQuoteWidget } from "@/components/cart/shipping-quote-widget"
 import { formatMoney, getProductPricing } from "@/lib/pricing"
 
@@ -34,7 +37,7 @@ export function ProductDetails({ product }: { product: Product }) {
   }
   const dimensions = getProductDimensions(product)
   return (
-    <div className="mt-8 grid gap-10 lg:grid-cols-2">
+    <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
       <div>
         <div className="relative grid aspect-square place-items-center overflow-hidden rounded-3xl border border-border bg-card">
           {image ? (
@@ -123,6 +126,35 @@ export function ProductDetails({ product }: { product: Product }) {
           {product.description ||
             `Peça impressa em 3D para transformar seu espaço. Cada detalhe foi pensado para acompanhar sua mesa, sua coleção e suas histórias.`}
         </p>
+        {variants.length > 1 && (
+          <section
+            aria-labelledby="product-variant-title"
+            className="mt-6 rounded-2xl border border-primary/35 bg-card p-4 shadow-[0_8px_24px_-20px_var(--primary)]"
+          >
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h2
+                id="product-variant-title"
+                className="text-sm font-bold tracking-[.12em] uppercase"
+              >
+                Escolha a variação
+              </h2>
+              <span className="rounded-full bg-primary/10 px-2 py-1 text-[10px] font-bold text-primary">
+                {variants.length} opções
+              </span>
+            </div>
+            <ProductVariantSelector
+              product={product}
+              selectedVariantId={variantId}
+              onVariantChange={chooseVariant}
+            />
+            {selected && (
+              <p className="mt-3 text-xs text-muted-foreground">
+                Você está vendo:{" "}
+                <strong className="text-foreground">{selected.name}</strong>
+              </p>
+            )}
+          </section>
+        )}
         {dimensions.length > 0 && (
           <section
             aria-labelledby="product-dimensions-title"
@@ -152,14 +184,15 @@ export function ProductDetails({ product }: { product: Product }) {
             </div>
           </section>
         )}
+        <ShippingQuoteWidget
+          scope="product"
+          items={[{ variantId: selected?.id ?? null, quantity: 1 }]}
+        />
         <AddToCartButton
           product={product}
           selectedVariantId={variantId}
           onVariantChange={chooseVariant}
-        />
-        <ShippingQuoteWidget
-          scope="product"
-          items={[{ variantId: selected?.id ?? null, quantity: 1 }]}
+          showVariantSelector={false}
         />
       </div>
     </div>

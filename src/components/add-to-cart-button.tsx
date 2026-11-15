@@ -17,16 +17,65 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
+type ProductVariantSelectorProps = {
+  product: Product
+  selectedVariantId?: string | null
+  onVariantChange?: (id: string) => void
+}
+
+export function ProductVariantSelector({
+  product,
+  selectedVariantId,
+  onVariantChange,
+}: ProductVariantSelectorProps) {
+  const variants = (product.variants ?? []).filter(
+    (v) => v.isActive !== false && v.status !== "ARCHIVED"
+  )
+
+  if (variants.length <= 1) return null
+
+  return (
+    <label className="grid gap-2 text-xs font-bold tracking-wider text-muted-foreground uppercase">
+      Variação
+      <Select
+        value={selectedVariantId ?? ""}
+        onValueChange={(value) => onVariantChange?.(value ?? "")}
+        items={variants.map((variant) => ({
+          value: variant.id,
+          label: variant.name,
+        }))}
+      >
+        <SelectTrigger aria-label="Variação" className="h-12 bg-background">
+          <SelectValue placeholder="Selecione uma variação" />
+        </SelectTrigger>
+        <SelectContent>
+          {variants.map((variant) => (
+            <SelectItem
+              key={variant.id}
+              value={variant.id}
+              disabled={variant.price === null}
+            >
+              <VariantOption variant={variant} />
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </label>
+  )
+}
+
 export function AddToCartButton({
   product,
   compact = false,
   selectedVariantId: controlledId,
   onVariantChange,
+  showVariantSelector = true,
 }: {
   product: Product
   compact?: boolean
   selectedVariantId?: string | null
   onVariantChange?: (id: string) => void
+  showVariantSelector?: boolean
 }) {
   const { addItem } = useCart()
   const [added, setAdded] = useState(false)
@@ -54,33 +103,12 @@ export function AddToCartButton({
   }
   return (
     <div className={compact ? "grid gap-2" : "mt-8 grid gap-3"}>
-      {variants.length > 1 && (
-        <label className="grid gap-2 text-xs font-bold tracking-wider text-muted-foreground uppercase">
-          Variação
-          <Select
-            value={selectedId ?? ""}
-            onValueChange={(value) => choose(value ?? "")}
-            items={variants.map((variant) => ({
-              value: variant.id,
-              label: variant.name,
-            }))}
-          >
-            <SelectTrigger aria-label="Variação" className="h-11 bg-background">
-              <SelectValue placeholder="Selecione uma variação" />
-            </SelectTrigger>
-            <SelectContent>
-              {variants.map((variant) => (
-                <SelectItem
-                  key={variant.id}
-                  value={variant.id}
-                  disabled={variant.price === null}
-                >
-                  <VariantOption variant={variant} />
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </label>
+      {showVariantSelector && (
+        <ProductVariantSelector
+          product={product}
+          selectedVariantId={selectedId}
+          onVariantChange={choose}
+        />
       )}
       <button
         type="button"
@@ -115,7 +143,7 @@ export function AddToCartButton({
         className={
           compact
             ? "rounded-lg border border-primary/40 px-3 py-2 text-xs font-bold text-primary transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
-            : "rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            : "sticky bottom-4 z-10 rounded-lg bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-[0_8px_24px_-10px_var(--primary)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 lg:static lg:shadow-none"
         }
       >
         {added ? "Adicionado ✓" : "Adicionar ao carrinho"}
